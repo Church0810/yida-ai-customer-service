@@ -1,0 +1,545 @@
+{
+  "scope": "衣答 6 款商品与知识库 V1.0；示例数据，非平台真实承诺",
+  "products": [
+    {
+      "key": "YD-001",
+      "draft": {
+        "sku": "YD-001",
+        "name": "云感棉衬衫",
+        "category": "上衣",
+        "attributes": {
+          "面料": "精梳棉 100%",
+          "版型": "宽松直筒",
+          "厚薄": "适中",
+          "季节": "春秋",
+          "洗护": "30℃以下手洗或机洗轻柔，不可漂白"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "M",
+            "measurements": {
+              "chest": 104,
+              "length": 70,
+              "shoulder": 44.5
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest": 110,
+              "length": 72,
+              "shoulder": 46.5
+            }
+          },
+          {
+            "size": "XL",
+            "measurements": {
+              "chest": 116,
+              "length": 74,
+              "shoulder": 48.5
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "M",
+            "ranges": {
+              "height_cm": [
+                158,
+                170
+              ],
+              "weight_kg": [
+                48,
+                60
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "L",
+            "ranges": {
+              "height_cm": [
+                168,
+                178
+              ],
+              "weight_kg": [
+                58,
+                72
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "XL",
+            "ranges": {
+              "height_cm": [
+                176,
+                186
+              ],
+              "weight_kg": [
+                70,
+                86
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "YD-002",
+      "draft": {
+        "sku": "YD-002",
+        "name": "珠地短袖",
+        "category": "上衣",
+        "attributes": {
+          "面料": "棉 95% 氨纶 5% 珠地",
+          "版型": "合身",
+          "厚薄": "偏薄",
+          "季节": "夏季",
+          "洗护": "冷水机洗，反面洗涤，不可高温烘干"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "M",
+            "measurements": {
+              "chest": 100,
+              "length": 68
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest": 106,
+              "length": 70
+            }
+          },
+          {
+            "size": "XL",
+            "measurements": {
+              "chest": 112,
+              "length": 72
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "M",
+            "ranges": {
+              "height_cm": [
+                158,
+                170
+              ],
+              "weight_kg": [
+                48,
+                60
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "L",
+            "ranges": {
+              "height_cm": [
+                168,
+                178
+              ],
+              "weight_kg": [
+                58,
+                72
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "XL",
+            "ranges": {
+              "height_cm": [
+                176,
+                186
+              ],
+              "weight_kg": [
+                70,
+                86
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "YD-003",
+      "draft": {
+        "sku": "YD-003",
+        "name": "基础打底衫",
+        "category": "内搭",
+        "attributes": {
+          "面料": "莫代尔 92% 氨纶 8%",
+          "版型": "修身",
+          "厚薄": "偏薄",
+          "季节": "四季内搭",
+          "洗护": "冷水手洗，平铺阴干"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "M",
+            "measurements": {
+              "chest": 88,
+              "length": 62
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest": 94,
+              "length": 64
+            }
+          },
+          {
+            "size": "XL",
+            "measurements": {
+              "chest": 100,
+              "length": 66
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "M",
+            "ranges": {
+              "height_cm": [
+                155,
+                168
+              ],
+              "weight_kg": [
+                45,
+                58
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "L",
+            "ranges": {
+              "height_cm": [
+                165,
+                175
+              ],
+              "weight_kg": [
+                55,
+                68
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "XL",
+            "ranges": {
+              "height_cm": [
+                173,
+                183
+              ],
+              "weight_kg": [
+                66,
+                80
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "YD-004",
+      "draft": {
+        "sku": "YD-004",
+        "name": "微弹直筒牛仔",
+        "category": "裤装",
+        "attributes": {
+          "面料": "棉 98% 氨纶 2%",
+          "版型": "直筒中腰",
+          "厚薄": "适中",
+          "季节": "四季",
+          "洗护": "反面冷水洗，避免长时间浸泡"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "28",
+            "measurements": {
+              "waist": 72,
+              "hip": 96,
+              "length": 100
+            }
+          },
+          {
+            "size": "30",
+            "measurements": {
+              "waist": 76,
+              "hip": 100,
+              "length": 102
+            }
+          },
+          {
+            "size": "32",
+            "measurements": {
+              "waist": 80,
+              "hip": 104,
+              "length": 104
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "28",
+            "ranges": {
+              "height_cm": [
+                155,
+                168
+              ],
+              "weight_kg": [
+                45,
+                57
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "30",
+            "ranges": {
+              "height_cm": [
+                165,
+                176
+              ],
+              "weight_kg": [
+                55,
+                70
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "32",
+            "ranges": {
+              "height_cm": [
+                174,
+                185
+              ],
+              "weight_kg": [
+                68,
+                85
+              ]
+            },
+            "preference": "fitted",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "YD-005",
+      "draft": {
+        "sku": "YD-005",
+        "name": "通勤薄外套",
+        "category": "外套",
+        "attributes": {
+          "面料": "聚酯纤维 70% 粘纤 30%",
+          "版型": "直筒微落肩",
+          "厚薄": "偏薄",
+          "季节": "春秋",
+          "洗护": "建议干洗或冷水轻柔手洗"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "M",
+            "measurements": {
+              "chest": 108,
+              "length": 72,
+              "shoulder": 45
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest": 114,
+              "length": 74,
+              "shoulder": 47
+            }
+          },
+          {
+            "size": "XL",
+            "measurements": {
+              "chest": 120,
+              "length": 76,
+              "shoulder": 49
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "M",
+            "ranges": {
+              "height_cm": [
+                158,
+                170
+              ],
+              "weight_kg": [
+                48,
+                62
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "L",
+            "ranges": {
+              "height_cm": [
+                168,
+                178
+              ],
+              "weight_kg": [
+                60,
+                74
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "XL",
+            "ranges": {
+              "height_cm": [
+                176,
+                186
+              ],
+              "weight_kg": [
+                72,
+                88
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    },
+    {
+      "key": "YD-006",
+      "draft": {
+        "sku": "YD-006",
+        "name": "羊毛混纺大衣",
+        "category": "外套",
+        "attributes": {
+          "面料": "羊毛 60% 聚酯纤维 40%",
+          "版型": "H 型中长",
+          "厚薄": "厚",
+          "季节": "冬季",
+          "洗护": "仅干洗，不可水洗"
+        },
+        "measurement_type": "garment",
+        "circumference": "full",
+        "unit": "cm",
+        "size_rows": [
+          {
+            "size": "M",
+            "measurements": {
+              "chest": 112,
+              "length": 96,
+              "shoulder": 46
+            }
+          },
+          {
+            "size": "L",
+            "measurements": {
+              "chest": 118,
+              "length": 98,
+              "shoulder": 48
+            }
+          },
+          {
+            "size": "XL",
+            "measurements": {
+              "chest": 124,
+              "length": 100,
+              "shoulder": 50
+            }
+          }
+        ],
+        "size_rules": [
+          {
+            "size": "M",
+            "ranges": {
+              "height_cm": [
+                158,
+                170
+              ],
+              "weight_kg": [
+                48,
+                62
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "L",
+            "ranges": {
+              "height_cm": [
+                168,
+                178
+              ],
+              "weight_kg": [
+                60,
+                74
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          },
+          {
+            "size": "XL",
+            "ranges": {
+              "height_cm": [
+                176,
+                186
+              ],
+              "weight_kg": [
+                72,
+                88
+              ]
+            },
+            "preference": "relaxed",
+            "source": "店铺尺码参考表 V1.0"
+          }
+        ]
+      }
+    }
+  ]
+}

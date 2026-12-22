@@ -1,0 +1,20 @@
+{
+  "engineering_only": true,
+  "source": "scripts/make-vision-fixtures.py; self-drawn Pillow primitives",
+  "rights": "project-created illustrations",
+  "real_garment_photos": false,
+  "human_accuracy_labels_verified": false,
+  "used_for_fixed_acceptance": false,
+  "files": [
+    "damage",
+    "stain",
+    "print",
+    "shadow",
+    "blur",
+    "ambiguous_subject",
+    "conflict_clear",
+    "two_garments",
+    "normal",
+    "supplement_blur"
+  ]
+}

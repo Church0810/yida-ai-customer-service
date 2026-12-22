@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data, databases, attachments and local models
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+evaluation/assets/
+evaluation/history/
+evaluation/reviews/
+docs/verification/
+docs/sdd/
+outputs/
+
+# Python / Node dependencies and caches
+.venv/
+.venv-*/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Backups, logs and archives
+*.bak
+*.bak-*
+*.log
+*.pid
+*.zip
+*.7z
+*.rar
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

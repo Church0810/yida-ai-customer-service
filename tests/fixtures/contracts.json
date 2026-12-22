@@ -1,0 +1,56 @@
+{
+  "engineering_fixture": true,
+  "products": [
+    {
+      "id": "shirt",
+      "name": "工程衬衫"
+    },
+    {
+      "id": "trousers",
+      "name": "工程长裤"
+    }
+  ],
+  "size_rules": [
+    {
+      "product_id": "shirt",
+      "size": "M",
+      "body_chest_cm": [
+        88,
+        96
+      ]
+    },
+    {
+      "product_id": "trousers",
+      "size": "M",
+      "body_waist_cm": [
+        72,
+        80
+      ]
+    }
+  ],
+  "exchange_policies": [
+    {
+      "id": "size_exchange",
+      "reason": "size_mismatch"
+    },
+    {
+      "id": "damage_exchange",
+      "damage": true
+    },
+    {
+      "id": "stain_exchange",
+      "stain": true
+    }
+  ],
+  "return_policy": null,
+  "ineligible_example": {
+    "isolated_test_policy": "delivery_days<=7",
+    "delivery_days": 12,
+    "expected": "ineligible"
+  },
+  "conflicting_images": {
+    "image1": "damage",
+    "image2": "unknown",
+    "expected": "human_review"
+  }
+}

@@ -1,0 +1,110 @@
+import {useEffect,useRef,useState} from 'react'
+import {Alert,Button,ConfigProvider,Drawer,Input,InputNumber,Modal,Select,Tag} from 'antd'
+import zhCN from 'antd/locale/zh_CN'
+import {api,ApiError,errorText,uploadVideoAttachment,type Conversation,type Product,type Item,type Job,type Fact} from '../api'
+import {CapabilitySummary,ProductInfo} from '../components'
+import {Transcript} from '../Transcript'
+import {usePolling} from '../polling'
+import {ProductCatalogue} from '../ProductCatalogue'
+import {prepareUploadImage} from '../imageUpload'
+import {BUYER_STATES,consultationItemLabel,productDisplayName,subjectNickname} from '../display'
+type Photo={id:string;name:string;source_kind?:string;bindings:{item_id:string;box:number[]|null}[]}
+type Pending={conversationId:string;question:{request_id:string;context_version:number;text:string;items:Item[];attachment_ids:string[]}}
+const QUICK_QUESTIONS=['什么面料','尺码怎么选','退换政策']
+const BODY:Record<string,string>={height_cm:'身高（厘米）',weight_kg:'体重（公斤）',chest_cm:'胸围（厘米，全围）',waist_cm:'腰围（厘米，全围）',hip_cm:'臀围（厘米，全围）',days_since_delivery:'收货后天数'}
+function buyerToken(name:string){return getComputedStyle(document.documentElement).getPropertyValue(name).trim()}
+function readPending():Pending|null{try{return JSON.parse(sessionStorage.getItem('yida-pending')??'null')}catch{return null}}
+export default function Chat(){
+ const [cv,setCv]=useState<Conversation>(),[products,setProducts]=useState<Product[]>([]),[draft,setDraft]=useState(()=>sessionStorage.getItem('yida-draft')??''),[photos,setPhotos]=useState<Photo[]>([]),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[focus,setFocus]=useState(''),[selectedProduct,setSelectedProduct]=useState<string>(),[info,setInfo]=useState(false),[editing,setEditing]=useState<Item>(),[binding,setBinding]=useState<Photo>(),[bindings,setBindings]=useState<Photo['bindings']>([]),[pending,setPending]=useState<Pending|null>(readPending),[slow,setSlow]=useState(false),[recoverable,setRecoverable]=useState(false)
+ const [videoProgress,setVideoProgress]=useState(''),[newSessionConfirm,setNewSessionConfirm]=useState(false)
+ const [reviewOpen,setReviewOpen]=useState(false),[reviewing,setReviewing]=useState(false),[reviewError,setReviewError]=useState('')
+ const reviewLock=useRef(false),refreshSeq=useRef(0),lastRefresh=useRef(0)
+ const started=useRef(false),file=useRef<HTMLInputElement>(null),videoFile=useRef<HTMLInputElement>(null)
+ const currentItem=cv?.items.find(i=>i.item_id===focus)
+ const currentProduct=products.find(p=>p.id===currentItem?.product_id)
+ const locked=!cv||cv.state==='ended'
+ const handoff=cv?.state==='waiting_human'||cv?.state==='human'
+ const fail=(e:unknown)=>setError(errorText(e))
+ async function refresh(id=cv?.id){if(!id)return;const seq=++refreshSeq.current;const value=await api<Conversation>('/conversations/'+id+'?message_limit=30');if(sessionStorage.getItem('yida-conversation')!==id||seq<lastRefresh.current)return;lastRefresh.current=seq;setCv(old=>old?.id===value.id?{...value,messages:Array.from(new Map([...old.messages,...value.messages].map(m=>[m.id,m])).values()).sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)),message_page:old.message_page??value.message_page}:value);setFocus(old=>value.items.some(i=>i.item_id===old)?old:value.items[0]?.item_id??'');return value}
+ async function create(){const value=await api<Conversation>('/conversations',{});sessionStorage.setItem('yida-conversation',value.id);sessionStorage.removeItem('yida-pending');setPending(null);setCv(value);setFocus('');setPhotos([]);setDraft('');setError('');setNotice('');setVideoProgress('')}
+ useEffect(()=>{if(started.current)return;started.current=true;void (async()=>{try{setProducts(await api<Product[]>('/products'));const id=sessionStorage.getItem('yida-conversation');if(id){try{await refresh(id);return}catch(e){if(!(e instanceof ApiError)||e.status!==404)throw e}}await create()}catch(e){fail(e)}})()},[])
+ useEffect(()=>{const onNewSession=()=>{if(!cv||busy||reviewLock.current)return;if(draft||photos.length||pending)setNewSessionConfirm(true);else void create().catch(fail)};window.addEventListener('yida:new-session',onNewSession);return()=>window.removeEventListener('yida:new-session',onNewSession)},[cv,draft,photos,pending,busy])
+ useEffect(()=>{const state=cv?.state??'connecting';window.dispatchEvent(new CustomEvent('yida:conversation-state',{detail:{state,label:BUYER_STATES[state]??'连接中'}}))},[cv?.state])
+ useEffect(()=>{sessionStorage.setItem('yida-draft',draft)},[draft])
+ useEffect(()=>{if(!pending){setSlow(false);return}const timer=setTimeout(()=>setSlow(true),3000);return()=>clearTimeout(timer)},[pending])
+ function clearPending(request:Pending){
+  if(readPending()?.question.request_id!==request.question.request_id)return false
+  sessionStorage.removeItem('yida-pending');setPending(null);setRecoverable(false);return true
+ }
+ async function checkPending(){
+  if(!pending)return
+  let job:Job
+  try{job=await api<Job>(`/conversations/${pending.conversationId}/requests/${pending.question.request_id}`)}catch(e){
+   if(!(e instanceof ApiError)||e.status!==404){fail(e);return}
+   try{
+    const current=await refresh(pending.conversationId)
+    if(readPending()?.question.request_id!==pending.question.request_id)return
+    if(current&&current.state!=='ai'){
+     if(clearPending(pending)){setError('');setNotice('原自动请求未记录，未自动重发。')}
+    }else{setRecoverable(true);setError('原请求尚未找到，可继续提交相同编号。')}
+   }catch(refreshError){fail(refreshError)}
+   return
+  }
+  try{
+   const current=await refresh(pending.conversationId)
+   if(!['queued','running'].includes(job.state)&&clearPending(pending)){
+    setError('')
+    if(job.error==='human_only')setNotice('补充材料已记录。')
+    else if(current?.state==='ai')setNotice(job.state==='completed'?'回复已更新。':'任务未完成，可在确认状态后重试。')
+   }
+  }catch(e){fail(e)}
+ }
+ usePolling(async()=>{if(pending)await checkPending();else await refresh()},!!cv&&cv.state!=='ended')
+ async function update(items:Item[]){if(!cv)return;const value=await api<{context_version:number;items:Item[]}>(`/conversations/${cv.id}/items`,{context_version:cv.context_version,items},'PUT');setCv({...cv,...value});return value}
+ async function add(){if(!cv||!selectedProduct)return;setBusy(true);try{const id=crypto.randomUUID();await update([...cv.items,{item_id:id,product_id:selectedProduct,subject_id:'self',facts:{},attachment_ids:[],supplement_round:0}]);setFocus(id);setNotice('咨询项已更新，尚未发送的旧结果会失效。')}catch(e){fail(e)}finally{setBusy(false)}}
+ async function consult(product:Product){
+  if(busy||pending)return
+  setBusy(true);setError('')
+  try{
+   const fresh=await api<Conversation>('/conversations',{})
+   const item:Item={item_id:crypto.randomUUID(),product_id:product.id,subject_id:'self',facts:{},attachment_ids:[],supplement_round:0}
+   const saved=await api<Pick<Conversation,'context_version'|'items'>>(`/conversations/${fresh.id}/items`,{context_version:fresh.context_version,items:[item]},'PUT')
+   sessionStorage.setItem('yida-conversation',fresh.id);sessionStorage.removeItem('yida-pending')
+   setCv({...fresh,...saved});setFocus(item.item_id);setSelectedProduct(product.id);setPending(null);setPhotos([]);setVideoProgress('');setDraft('');setNotice('已新建本款咨询，请输入问题。')
+  }catch(e){fail(e)}finally{setBusy(false)}
+ }
+ async function send(){if(!cv||locked||busy||reviewLock.current||(!draft.trim()&&!photos.length)||pending)return;setBusy(true);setError('');setNotice('');const body={request_id:crypto.randomUUID(),context_version:cv.context_version,text:draft,attachment_ids:photos.map(p=>p.id),items:cv.items.map(i=>({...i,attachment_ids:photos.filter(p=>p.bindings.some(b=>b.item_id===i.item_id)).map(p=>p.id)}))};const saved={conversationId:cv.id,question:body};sessionStorage.setItem('yida-pending',JSON.stringify(saved));setPending(saved)
+  try{const job=await api<Job>(`/conversations/${cv.id}/questions`,body);setDraft('');setPhotos([]);setVideoProgress('');if(job.error==='human_only'){setPending(null);sessionStorage.removeItem('yida-pending');setNotice('补充材料已记录。')}await refresh()}catch(e){fail(e);if(e instanceof ApiError&&e.status>0){setPending(null);sessionStorage.removeItem('yida-pending')}}finally{setBusy(false)}
+ }
+ async function requestReview(ids:string[]){
+  if(!cv||cv.state!=='ai'||reviewLock.current)return
+  reviewLock.current=true;setReviewing(true);setReviewError('');setError('')
+  try{
+   const result=await api<{state:string}>(`/conversations/${cv.id}/review`,{item_ids:ids,reason:'买家申请人工复核'})
+   lastRefresh.current=++refreshSeq.current
+   setCv(old=>old?.id===cv.id?{...old,state:result.state}:old)
+   setReviewOpen(false);setNotice('');setRecoverable(false)
+   await refresh(cv.id)
+  }catch(e){if(reviewOpen)setReviewError(errorText(e));else fail(e)}finally{reviewLock.current=false;setReviewing(false)}
+ }
+ async function upload(files:FileList|null){if(!cv||!files)return;setError('');if(files.length+photos.length>3){setError('每条消息最多3张图片。');return}setUploading(true)
+  try{for(const f of Array.from(files)){if(f.size>10000000){setError('图片超过10MB，请压缩后重传。');continue}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){setError('只支持 JPG、PNG、WebP。');continue}const prepared=await prepareUploadImage(f);const data=new FormData();data.append('conversation_id',cv.id);data.append('file',prepared);const p=await api<Photo>('/attachments',data);setPhotos(old=>[...old,{...p,name:f.name}])}}catch(e){fail(e)}finally{setUploading(false);if(file.current)file.current.value=''}
+ }
+ async function uploadVideo(files:FileList|null){if(!cv||!files?.length)return;setError('');if(photos.length){setError('请先发送或删除当前附件，再上传视频。');return}const f=files[0];if(f.size>20000000){setError('视频支持MP4/MOV，最多20MB、30秒');return}if(!/\.(mp4|mov)$/i.test(f.name)){setError('仅支持MP4/MOV视频，最多20MB、30秒');return}setUploading(true)
+  try{const data=new FormData();data.append('conversation_id',cv.id);data.append('file',f);const result=await uploadVideoAttachment(data,stage=>setVideoProgress(stage==='uploading'?'正在上传视频…':'视频已上传，正在抽取关键帧…'));setPhotos([{id:result.id,bindings:result.bindings,name:f.name,source_kind:'video'}]);setVideoProgress(result.status==='ready'?`抽帧完成 ${result.frame_count}/${result.frame_count}`:'抽帧失败');setNotice(`${result.frame_count}张关键帧，抽帧${result.elapsed_seconds}秒；原视频已保留。${result.notice}`);await refresh()}catch(e){setVideoProgress('视频处理未完成');fail(e)}finally{setUploading(false);if(videoFile.current)videoFile.current.value=''}
+ }
+ async function saveBinding(){if(!cv||!binding)return;setBusy(true);try{await api(`/attachments/${binding.id}/bindings`,{context_version:cv.context_version,bindings},'PUT');setPhotos(old=>old.map(p=>p.id===binding.id?{...p,bindings}:p));await refresh();setBinding(undefined)}catch(e){fail(e)}finally{setBusy(false)}}
+ async function saveItem(){if(!cv||!editing)return;setBusy(true);try{await update(cv.items.map(i=>i.item_id===editing.item_id?editing:i));setEditing(undefined)}catch(e){fail(e)}finally{setBusy(false)}}
+ const setFact=(key:string,value:Fact['value'])=>setEditing(old=>old?{...old,facts:{...old.facts,[key]:{value,source:'user',source_id:'buyer_form',context_version:cv?.context_version??1,conflict:false}}}:old)
+ return <ConfigProvider locale={zhCN} theme={{token:{colorPrimary:buyerToken('--accent'),colorPrimaryHover:buyerToken('--pressed'),colorPrimaryActive:buyerToken('--pressed'),colorText:buyerToken('--text'),colorBorder:buyerToken('--border'),borderRadius:8,fontSize:14}}}><main className="chat-page"><div className={'chat-grid'+(currentProduct?'':' chat-grid-no-product')}><aside className="chat-items"><section className="inquiry-card"><h2>本次咨询</h2><Select aria-label="选择商品" className="wide" placeholder="按商品名称搜索" showSearch={{optionFilterProp:'label'}} value={selectedProduct} onChange={setSelectedProduct} options={products.filter(p=>p.active).map(p=>({value:p.id,label:productDisplayName(p),category:p.category}))} optionRender={option=><span data-testid={'product-option-'+option.value}>{option.label}<small className="product-option-category">{option.data.category}</small></span>}/><Button block aria-label="添加咨询项" onClick={()=>void add()} disabled={locked||busy||!selectedProduct||(cv?.items.length??0)>=3}>添加咨询项</Button>{cv?.items.map(i=><div className={'inquiry '+(focus===i.item_id?'selected':'')} key={i.item_id}><button className="item-focus" onClick={()=>setFocus(i.item_id)}><strong>{consultationItemLabel(i,cv.items,products)}</strong></button><div className="inline"><Button size="small" disabled={locked||busy} onClick={()=>setEditing(structuredClone(i))}>信息与诉求</Button><Button size="small" disabled={locked||busy} onClick={()=>void update(cv.items.filter(x=>x.item_id!==i.item_id)).catch(fail)}>移除</Button></div></div>)}{!cv?.items.length&&<p className="muted">同款不同穿着者，可分别添加咨询项。</p>}</section><ProductCatalogue products={products} conversationId={cv?.id} busy={busy||!!pending} confirm={!!draft||!!photos.length} onConsult={product=>void consult(product)}/></aside>
+ <section className="chat-center"><div className="chat-heading"><div><h1>买家咨询 <Tag>{BUYER_STATES[cv?.state??'']??'连接中'}</Tag></h1><p>{currentItem?consultationItemLabel(currentItem,cv?.items??[],products):"请选择商品开始咨询"}</p></div><div className="inline">{currentProduct&&<Button className="product-drawer-trigger" onClick={()=>setInfo(true)}>商品与尺码</Button>}<Button disabled={locked} onClick={()=>void api(`/conversations/${cv?.id}/end`,{}).then(()=>refresh()).catch(fail)}>结束会话</Button></div></div>{error&&<Alert role="alert" type="error" title={error} closable onClose={()=>setError('')}/>}<Transcript buyerView welcomeActions={!locked&&!handoff&&<div className="welcome-actions" aria-label="常用问题">{QUICK_QUESTIONS.map(question=><Button size="small" key={question} onClick={()=>setDraft(question)}>{question}</Button>)}</div>} attachments={cv?.attachments} messages={cv?.messages??[]} products={products} hasOlder={cv?.message_page?.has_more} onLoadOlder={async()=>{if(!cv)return;try{const page=await api<Pick<Conversation,'messages'|'message_page'>>(`/conversations/${cv.id}/messages?before=${cv.message_page?.before??''}&limit=30`);setCv(old=>old?.id===cv.id?{...old,messages:Array.from(new Map([...page.messages,...old.messages].map(m=>[m.id,m])).values()),message_page:page.message_page}:old)}catch(e){fail(e)}}}/><div className="composer">{videoProgress&&<div role="status" aria-label="视频抽帧进度">{videoProgress}{uploading&&<progress aria-label="视频处理中"/>}</div>}{notice&&<div role="status" className="muted">{notice}</div>}{pending&&!locked&&<Alert type="info" title={handoff?'正在确认材料是否已记录…':recoverable?'请求状态待确认':slow?'仍在处理中，请稍候。':'正在查询资料 / 查看图片…'} action={<Button onClick={()=>void (recoverable&&!handoff?api(`/conversations/${pending.conversationId}/questions`,pending.question).then(()=>{setRecoverable(false);return checkPending()}):checkPending()).catch(fail)}>{recoverable&&!handoff?'继续提交原请求':'查询处理结果'}</Button>}/>}<div className="photo-previews">{photos.map(p=><div key={p.id}>{p.source_kind==='video'?<video controls preload="metadata" src={'/api/attachments/'+p.id} aria-label={p.name}/>:<img src={'/api/attachments/'+p.id} alt={p.name}/>}<span>{p.name}</span><Tag>{p.bindings.length?p.bindings.length+'款已确认':'待确认归属'}</Tag><Button size="small" onClick={()=>{setBinding(p);setBindings(structuredClone(p.bindings))}}>图片归属与区域</Button><Button size="small" disabled={busy} onClick={()=>{setPhotos(old=>old.filter(x=>x.id!==p.id));if(cv)void update(cv.items.map(i=>({...i,attachment_ids:i.attachment_ids.filter(id=>id!==p.id)}))).catch(fail)}}>删除图片</Button></div>)}</div><Input.TextArea aria-label="咨询内容" placeholder={locked?'会话已结束，请开始新咨询':handoff?'补充说明或回复人工客服':'输入问题，Enter发送，Shift+Enter换行'} value={draft} onChange={e=>setDraft(e.target.value)} autoSize={{minRows:2,maxRows:4}} disabled={locked} maxLength={4000} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.keyCode!==229){e.preventDefault();if(!busy&&!uploading&&!pending)void send()}}}/><div className="composer-actions"><input ref={videoFile} type="file" accept="video/mp4,video/quicktime,.mp4,.mov" aria-label="上传服装视频" hidden onChange={e=>void uploadVideo(e.target.files)}/><Button disabled={locked||busy||uploading||!!pending} onClick={()=>videoFile.current?.click()} title="支持 MP4、MOV，最多 20MB、30 秒">上传视频</Button><input aria-label="上传服装图片" ref={file} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={e=>void upload(e.target.files)}/><Button loading={uploading} disabled={locked||!!pending||busy} onClick={()=>file.current?.click()} title="最多 3 张，每张 10MB 以内">上传图片</Button><Button loading={reviewing} disabled={cv?.state!=='ai'||busy||uploading} onClick={()=>{if(!cv)return;if(cv.items.length>1){setReviewError('');setReviewOpen(true)}else void requestReview(cv.items.map(i=>i.item_id))}}>申请人工复核</Button><Button aria-label="发送消息" type="primary" loading={busy} disabled={locked||reviewing||!!pending||uploading||(!draft.trim()&&!photos.length)} onClick={()=>void send()}>发送</Button></div>{cv?.state==='waiting_human'&&<p className="muted">已提交复核，可继续补充材料；AI 暂停业务回答。</p>}{cv?.state==='human'&&<p className="muted">人工客服已接入，请在此会话继续沟通。</p>}{cv?.state==='ended'&&<p className="muted">本次会话已结束。</p>}{!handoff&&cv?.state!=='ended'&&<CapabilitySummary/>}</div></section>{currentProduct&&<aside className="chat-product" aria-label="商品资料"><ProductInfo product={currentProduct} item={currentItem} conversationId={cv?.id}/></aside>}</div>
+ <Modal rootClassName="buyer-dialog" title="选择人工复核范围" open={reviewOpen&&cv?.state==='ai'} onCancel={()=>{if(!reviewLock.current)setReviewOpen(false)}} footer={[
+  <Button key="cancel" disabled={reviewing} onClick={()=>setReviewOpen(false)}>取消</Button>,
+  <Button key="current" disabled={reviewing||!currentItem} onClick={()=>{if(currentItem)void requestReview([currentItem.item_id])}}>转接当前咨询项</Button>,
+  <Button key="all" type="primary" disabled={reviewing} onClick={()=>void requestReview(cv?.items.map(i=>i.item_id)??[])}>转接全部</Button>,
+ ]}><p>当前咨询项：{currentItem?consultationItemLabel(currentItem,cv?.items??[],products):'未选中咨询项'}</p><p>范围只决定优先复核哪些咨询项；人工接管后会继续处理整个会话。</p>{reviewing&&<p role="status">正在提交…</p>}{reviewError&&<Alert type="error" title={reviewError}/>}</Modal>
+ <Modal rootClassName="buyer-dialog" title="新会话不会继承身体信息，是否放弃当前草稿？" open={newSessionConfirm} onCancel={()=>setNewSessionConfirm(false)} onOk={()=>void create().then(()=>setNewSessionConfirm(false)).catch(fail)}/><Drawer rootClassName="buyer-product-drawer" title="商品与尺码" open={info&&!!currentProduct} onClose={()=>setInfo(false)} destroyOnHidden><ProductInfo product={currentProduct} item={currentItem} conversationId={cv?.id}/></Drawer>
+ <Modal rootClassName="buyer-dialog" styles={{body:{maxHeight:"calc(100dvh - 220px)",overflowY:"auto",paddingRight:8}}} title="咨询项信息与诉求" open={!!editing} onCancel={()=>setEditing(undefined)} onOk={()=>void saveItem()} confirmLoading={busy} destroyOnHidden>{editing&&<><label className="field">穿着者（同一人可填相同英文称呼，如 family）<Input aria-label="穿着者标识" placeholder="当前穿着者" value={subjectNickname(editing.subject_id)} onChange={e=>setEditing({...editing,subject_id:e.target.value.trim()||'self'})}/></label>{Object.entries(BODY).map(([key,label])=><label className="field" key={key}>{label}<InputNumber aria-label={label} className="wide" min={0} max={key==='days_since_delivery'?3650:300} value={typeof editing.facts[key]?.value==='number'?editing.facts[key].value:undefined} onChange={value=>setFact(key,value)}/></label>)}<label className="field">本款售后原因<Select aria-label="本款售后原因" allowClear value={editing.facts.reason?.value as string|undefined} onChange={v=>setFact('reason',v??null)} options={[['size_mismatch','尺码不合'],['damage','破损'],['stain','污渍'],['other','其他']].map(([value,label])=>({value,label}))}/></label><label className="field">穿着偏好<Select allowClear value={editing.facts.preference?.value as string|undefined} onChange={v=>setFact('preference',v??null)} options={[{value:'fitted',label:'合身'},{value:'relaxed',label:'宽松'}]}/></label>{[['tag_intact','吊牌完整'],['worn','已经穿着'],['washed','已经下水或洗涤'],['wash_label_removed','洗标已拆或剪'],['original_condition','保持原样且不影响二次销售'],['tried_on','已经试穿'],['packaging_intact','包装完整'],['purchase_policy_known','已确认购买时适用政策']].map(([key,label])=><label className="field" key={key}>{label}<Select aria-label={label} allowClear value={editing.facts[key]?.value==null?undefined:String(editing.facts[key].value)} onChange={v=>setFact(key,v===undefined?null:v==='true')} options={[{value:'true',label:'是'},{value:'false',label:'否'}]}/></label>)}</>}</Modal>
+ <Modal rootClassName="buyer-dialog" title="确认图片对应商品与区域" open={!!binding} onCancel={()=>setBinding(undefined)} onOk={()=>void saveBinding()} okButtonProps={{disabled:!bindings.length}} confirmLoading={busy} width={620}>{binding&&<><div className="region-preview">{binding.source_kind==='video'?<video controls src={'/api/attachments/'+binding.id} aria-label="视频关联预览"/>:<img src={'/api/attachments/'+binding.id} alt="区域关联预览"/>}{bindings.map((b,i)=>b.box&&<div key={b.item_id} className="region-box" style={{left:b.box[0]*100+'%',top:b.box[1]*100+'%',width:(b.box[2]-b.box[0])*100+'%',height:(b.box[3]-b.box[1])*100+'%'}}>{i+1}</div>)}</div><p>同图多款必须逐款标记区域，左上/右下坐标为0–100%。</p><Select aria-label="图片对应咨询项" mode="multiple" className="wide" value={bindings.map(b=>b.item_id)} options={cv?.items.map(i=>({value:i.item_id,label:consultationItemLabel(i,cv.items,products)}))} onChange={ids=>setBindings(ids.map(id=>bindings.find(b=>b.item_id===id)??{item_id:id,box:ids.length>1?[0,0,1,1]:null}))}/>{bindings.length>1&&bindings.map((b,i)=><div className="field" key={b.item_id}>区域 {i+1}（左、上、右、下）<div className="inline">{[0,1,2,3].map(index=><InputNumber key={index} aria-label={`区域${i+1}坐标${index+1}`} min={0} max={100} value={(b.box??[0,0,1,1])[index]*100} onChange={value=>setBindings(old=>old.map(x=>x.item_id===b.item_id?{...x,box:(x.box??[0,0,1,1]).map((n,k)=>k===index?(value??0)/100:n)}:x))}/>)}</div></div>)}</>}</Modal>
+ </main></ConfigProvider>
+}

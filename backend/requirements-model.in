@@ -1,0 +1,6 @@
+# Optional CPU probe runtime, installed explicitly; never required for health/startup.
+# Windows CPython 3.12; this torch wheel was verified as a CPU build.
+torch==2.15.0
+sentence-transformers==5.7.0
+transformers==5.22.2
+Pillow==13.0.0

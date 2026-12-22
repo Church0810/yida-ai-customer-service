@@ -1,0 +1,1051 @@
+{
+  "meta": {
+    "demo": true,
+    "version": "v3-demo-20261205-r2",
+    "note": "全部为演示数据：无真实运单号、无完整手机号、无真实支付。价格与库存由本文件定义，不是商家真实售价。r2 修正物流节点时序：每个节点按创建时间递进，不再挤在同一日。",
+    "order_count": 20
+  },
+  "product_price": [
+    {
+      "sku": "YD-001",
+      "name": "云感棉衬衫",
+      "price": 199,
+      "demo": 1
+    },
+    {
+      "sku": "YD-002",
+      "name": "珠地短袖",
+      "price": 129,
+      "demo": 1
+    },
+    {
+      "sku": "YD-003",
+      "name": "基础打底衫",
+      "price": 89,
+      "demo": 1
+    },
+    {
+      "sku": "YD-004",
+      "name": "微弹直筒牛仔",
+      "price": 259,
+      "demo": 1
+    },
+    {
+      "sku": "YD-005",
+      "name": "通勤薄外套",
+      "price": 329,
+      "demo": 1
+    },
+    {
+      "sku": "YD-006",
+      "name": "羊毛混纺大衣",
+      "price": 599,
+      "demo": 1
+    }
+  ],
+  "customers": [
+    {
+      "id": "C-01",
+      "visitor_id": "visitor-demo-01",
+      "nickname_masked": "张*",
+      "phone_last4": "6621"
+    },
+    {
+      "id": "C-02",
+      "visitor_id": "visitor-demo-02",
+      "nickname_masked": "李*",
+      "phone_last4": "3098"
+    },
+    {
+      "id": "C-03",
+      "visitor_id": "visitor-demo-03",
+      "nickname_masked": "王*",
+      "phone_last4": "7712"
+    },
+    {
+      "id": "C-04",
+      "visitor_id": "visitor-demo-04",
+      "nickname_masked": "刘*",
+      "phone_last4": "4406"
+    },
+    {
+      "id": "C-05",
+      "visitor_id": "visitor-demo-05",
+      "nickname_masked": "陈*",
+      "phone_last4": "5523"
+    },
+    {
+      "id": "C-06",
+      "visitor_id": "visitor-demo-06",
+      "nickname_masked": "赵*",
+      "phone_last4": "8834"
+    },
+    {
+      "id": "C-07",
+      "visitor_id": "visitor-demo-07",
+      "nickname_masked": "周*",
+      "phone_last4": "1149"
+    },
+    {
+      "id": "C-08",
+      "visitor_id": "visitor-demo-08",
+      "nickname_masked": "吴*",
+      "phone_last4": "9975"
+    }
+  ],
+  "orders": [
+    {
+      "id": "O-001",
+      "order_no": "YD20261106001",
+      "customer_id": "C-01",
+      "status": "paid",
+      "paid_amount": 199,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-06T10:12:00+08:00"
+    },
+    {
+      "id": "O-002",
+      "order_no": "YD20261108002",
+      "customer_id": "C-02",
+      "status": "shipped",
+      "paid_amount": 258,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-08T14:30:00+08:00"
+    },
+    {
+      "id": "O-003",
+      "order_no": "YD20261110003",
+      "customer_id": "C-03",
+      "status": "delivered",
+      "paid_amount": 259,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-10T09:05:00+08:00"
+    },
+    {
+      "id": "O-004",
+      "order_no": "YD20261112004",
+      "customer_id": "C-04",
+      "status": "delivered",
+      "paid_amount": 267,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-12T20:41:00+08:00"
+    },
+    {
+      "id": "O-005",
+      "order_no": "YD20261114005",
+      "customer_id": "C-01",
+      "status": "delivered",
+      "paid_amount": 329,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-14T11:18:00+08:00"
+    },
+    {
+      "id": "O-006",
+      "order_no": "YD20261116006",
+      "customer_id": "C-05",
+      "status": "closed",
+      "paid_amount": 199,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-16T16:02:00+08:00"
+    },
+    {
+      "id": "O-007",
+      "order_no": "YD20261118007",
+      "customer_id": "C-06",
+      "status": "delivered",
+      "paid_amount": 599,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-18T08:55:00+08:00"
+    },
+    {
+      "id": "O-008",
+      "order_no": "YD20261120008",
+      "customer_id": "C-02",
+      "status": "shipped",
+      "paid_amount": 259,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-20T19:26:00+08:00"
+    },
+    {
+      "id": "O-009",
+      "order_no": "YD20261122009",
+      "customer_id": "C-07",
+      "status": "closed",
+      "paid_amount": 258,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-22T13:40:00+08:00"
+    },
+    {
+      "id": "O-010",
+      "order_no": "YD20261124010",
+      "customer_id": "C-08",
+      "status": "paid",
+      "paid_amount": 178,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-24T07:33:00+08:00"
+    },
+    {
+      "id": "O-011",
+      "order_no": "YD20261126011",
+      "customer_id": "C-03",
+      "status": "delivered",
+      "paid_amount": 329,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-26T15:09:00+08:00"
+    },
+    {
+      "id": "O-012",
+      "order_no": "YD20261128012",
+      "customer_id": "C-04",
+      "status": "closed",
+      "paid_amount": 129,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-28T21:15:00+08:00"
+    },
+    {
+      "id": "O-013",
+      "order_no": "YD20261130013",
+      "customer_id": "C-05",
+      "status": "shipped",
+      "paid_amount": 398,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-11-30T12:47:00+08:00"
+    },
+    {
+      "id": "O-014",
+      "order_no": "YD20261201014",
+      "customer_id": "C-06",
+      "status": "delivered",
+      "paid_amount": 259,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-01T18:20:00+08:00"
+    },
+    {
+      "id": "O-015",
+      "order_no": "YD20261202015",
+      "customer_id": "C-07",
+      "status": "shipped",
+      "paid_amount": 599,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-02T09:11:00+08:00"
+    },
+    {
+      "id": "O-016",
+      "order_no": "YD20261203016",
+      "customer_id": "C-08",
+      "status": "delivered",
+      "paid_amount": 129,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-03T14:58:00+08:00"
+    },
+    {
+      "id": "O-017",
+      "order_no": "YD20261203017",
+      "customer_id": "C-01",
+      "status": "paid",
+      "paid_amount": 507,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-03T22:03:00+08:00"
+    },
+    {
+      "id": "O-018",
+      "order_no": "YD20261204018",
+      "customer_id": "C-02",
+      "status": "shipped",
+      "paid_amount": 199,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-04T10:36:00+08:00"
+    },
+    {
+      "id": "O-019",
+      "order_no": "YD20261205002",
+      "customer_id": "C-03",
+      "status": "paid",
+      "paid_amount": 599,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-05T08:14:00+08:00"
+    },
+    {
+      "id": "O-020",
+      "order_no": "YD20261205001",
+      "customer_id": "C-04",
+      "status": "delivered",
+      "paid_amount": 259,
+      "freight": 0,
+      "demo": 1,
+      "created_at": "2026-12-04T06:00:00+08:00"
+    }
+  ],
+  "order_items": [
+    {
+      "order_id": "O-001",
+      "line": 1,
+      "product_sku": "YD-001",
+      "product_name": "云感棉衬衫",
+      "size": "M",
+      "qty": 1,
+      "unit_price": 199,
+      "amount": 199
+    },
+    {
+      "order_id": "O-002",
+      "line": 1,
+      "product_sku": "YD-002",
+      "product_name": "珠地短袖",
+      "size": "L",
+      "qty": 2,
+      "unit_price": 129,
+      "amount": 258
+    },
+    {
+      "order_id": "O-003",
+      "line": 1,
+      "product_sku": "YD-004",
+      "product_name": "微弹直筒牛仔",
+      "size": "30",
+      "qty": 1,
+      "unit_price": 259,
+      "amount": 259
+    },
+    {
+      "order_id": "O-004",
+      "line": 1,
+      "product_sku": "YD-003",
+      "product_name": "基础打底衫",
+      "size": "M",
+      "qty": 3,
+      "unit_price": 89,
+      "amount": 267
+    },
+    {
+      "order_id": "O-005",
+      "line": 1,
+      "product_sku": "YD-005",
+      "product_name": "通勤薄外套",
+      "size": "XL",
+      "qty": 1,
+      "unit_price": 329,
+      "amount": 329
+    },
+    {
+      "order_id": "O-006",
+      "line": 1,
+      "product_sku": "YD-001",
+      "product_name": "云感棉衬衫",
+      "size": "L",
+      "qty": 1,
+      "unit_price": 199,
+      "amount": 199
+    },
+    {
+      "order_id": "O-007",
+      "line": 1,
+      "product_sku": "YD-006",
+      "product_name": "羊毛混纺大衣",
+      "size": "M",
+      "qty": 1,
+      "unit_price": 599,
+      "amount": 599
+    },
+    {
+      "order_id": "O-008",
+      "line": 1,
+      "product_sku": "YD-004",
+      "product_name": "微弹直筒牛仔",
+      "size": "32",
+      "qty": 1,
+      "unit_price": 259,
+      "amount": 259
+    },
+    {
+      "order_id": "O-009",
+      "line": 1,
+      "product_sku": "YD-002",
+      "product_name": "珠地短袖",
+      "size": "M",
+      "qty": 2,
+      "unit_price": 129,
+      "amount": 258
+    },
+    {
+      "order_id": "O-010",
+      "line": 1,
+      "product_sku": "YD-003",
+      "product_name": "基础打底衫",
+      "size": "L",
+      "qty": 2,
+      "unit_price": 89,
+      "amount": 178
+    },
+    {
+      "order_id": "O-011",
+      "line": 1,
+      "product_sku": "YD-005",
+      "product_name": "通勤薄外套",
+      "size": "L",
+      "qty": 1,
+      "unit_price": 329,
+      "amount": 329
+    },
+    {
+      "order_id": "O-012",
+      "line": 1,
+      "product_sku": "YD-002",
+      "product_name": "珠地短袖",
+      "size": "XL",
+      "qty": 1,
+      "unit_price": 129,
+      "amount": 129
+    },
+    {
+      "order_id": "O-013",
+      "line": 1,
+      "product_sku": "YD-001",
+      "product_name": "云感棉衬衫",
+      "size": "M",
+      "qty": 2,
+      "unit_price": 199,
+      "amount": 398
+    },
+    {
+      "order_id": "O-014",
+      "line": 1,
+      "product_sku": "YD-004",
+      "product_name": "微弹直筒牛仔",
+      "size": "28",
+      "qty": 1,
+      "unit_price": 259,
+      "amount": 259
+    },
+    {
+      "order_id": "O-015",
+      "line": 1,
+      "product_sku": "YD-006",
+      "product_name": "羊毛混纺大衣",
+      "size": "L",
+      "qty": 1,
+      "unit_price": 599,
+      "amount": 599
+    },
+    {
+      "order_id": "O-016",
+      "line": 1,
+      "product_sku": "YD-002",
+      "product_name": "珠地短袖",
+      "size": "L",
+      "qty": 1,
+      "unit_price": 129,
+      "amount": 129
+    },
+    {
+      "order_id": "O-017",
+      "line": 1,
+      "product_sku": "YD-005",
+      "product_name": "通勤薄外套",
+      "size": "M",
+      "qty": 1,
+      "unit_price": 329,
+      "amount": 329
+    },
+    {
+      "order_id": "O-017",
+      "line": 2,
+      "product_sku": "YD-003",
+      "product_name": "基础打底衫",
+      "size": "M",
+      "qty": 2,
+      "unit_price": 89,
+      "amount": 178
+    },
+    {
+      "order_id": "O-018",
+      "line": 1,
+      "product_sku": "YD-001",
+      "product_name": "云感棉衬衫",
+      "size": "XL",
+      "qty": 1,
+      "unit_price": 199,
+      "amount": 199
+    },
+    {
+      "order_id": "O-019",
+      "line": 1,
+      "product_sku": "YD-006",
+      "product_name": "羊毛混纺大衣",
+      "size": "L",
+      "qty": 1,
+      "unit_price": 599,
+      "amount": 599
+    },
+    {
+      "order_id": "O-020",
+      "line": 1,
+      "product_sku": "YD-004",
+      "product_name": "微弹直筒牛仔",
+      "size": "30",
+      "qty": 1,
+      "unit_price": 259,
+      "amount": 259
+    }
+  ],
+  "shipments": [
+    {
+      "order_id": "O-002",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00020000",
+      "status": "运输中",
+      "events": [
+        {
+          "at": "2026-11-08T20:30:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-09T08:30:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        }
+      ]
+    },
+    {
+      "order_id": "O-003",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00030000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-11-10T15:05:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-11T03:05:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-11T15:05:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-11-11T19:05:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-004",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00040000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-11-13T02:41:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-13T14:41:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-14T02:41:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-11-14T06:41:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-005",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00050000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-11-14T17:18:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-15T05:18:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-15T17:18:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-11-15T21:18:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-006",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00060000",
+      "status": "已退回",
+      "events": [
+        {
+          "at": "2026-11-16T22:02:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-17T10:02:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-18T16:02:00+08:00",
+          "node": "已退回",
+          "detail": "超时未签收，件已退回"
+        }
+      ]
+    },
+    {
+      "order_id": "O-007",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00070000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-11-18T14:55:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-19T02:55:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-19T14:55:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-11-19T18:55:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-008",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00080000",
+      "status": "运输中",
+      "events": [
+        {
+          "at": "2026-11-21T01:26:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-21T13:26:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        }
+      ]
+    },
+    {
+      "order_id": "O-009",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00090000",
+      "status": "已退回",
+      "events": [
+        {
+          "at": "2026-11-22T19:40:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-23T07:40:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-24T13:40:00+08:00",
+          "node": "已退回",
+          "detail": "超时未签收，件已退回"
+        }
+      ]
+    },
+    {
+      "order_id": "O-011",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00110000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-11-26T21:09:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-27T09:09:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-27T21:09:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-11-28T01:09:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-012",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00120000",
+      "status": "已退回",
+      "events": [
+        {
+          "at": "2026-11-29T03:15:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-11-29T15:15:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-11-30T21:15:00+08:00",
+          "node": "已退回",
+          "detail": "超时未签收，件已退回"
+        }
+      ]
+    },
+    {
+      "order_id": "O-013",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00130000",
+      "status": "运输中",
+      "events": [
+        {
+          "at": "2026-11-30T18:47:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-01T06:47:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        }
+      ]
+    },
+    {
+      "order_id": "O-014",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00140000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-12-02T00:20:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-02T12:20:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-12-03T00:20:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-12-03T04:20:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-015",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00150000",
+      "status": "运输中",
+      "events": [
+        {
+          "at": "2026-12-02T15:11:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-03T03:11:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        }
+      ]
+    },
+    {
+      "order_id": "O-016",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00160000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-12-03T20:58:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-04T08:58:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-12-04T20:58:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-12-05T00:58:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    },
+    {
+      "order_id": "O-018",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00180000",
+      "status": "运输中",
+      "events": [
+        {
+          "at": "2026-12-04T16:36:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-05T04:36:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        }
+      ]
+    },
+    {
+      "order_id": "O-020",
+      "carrier": "演示快递",
+      "tracking_no": "DEMO00200000",
+      "status": "已签收",
+      "events": [
+        {
+          "at": "2026-12-04T12:00:00+08:00",
+          "node": "已揽收",
+          "detail": "演示快递已揽收"
+        },
+        {
+          "at": "2026-12-05T00:00:00+08:00",
+          "node": "运输中",
+          "detail": "已发往分拨中心"
+        },
+        {
+          "at": "2026-12-05T12:00:00+08:00",
+          "node": "派送中",
+          "detail": "快递员派送中"
+        },
+        {
+          "at": "2026-12-05T16:00:00+08:00",
+          "node": "已签收",
+          "detail": "本人签收"
+        }
+      ]
+    }
+  ],
+  "refund_requests": [
+    {
+      "id": "R-001",
+      "order_id": "O-003",
+      "line": 1,
+      "reason": "size_mismatch",
+      "amount": 259,
+      "state": "confirmed",
+      "requested_at": "2026-11-12T10:00:00+08:00",
+      "confirmed_by": "administrator",
+      "note": "尺码不合，已确认换货"
+    },
+    {
+      "id": "R-002",
+      "order_id": "O-005",
+      "line": 1,
+      "reason": "damage",
+      "amount": 329,
+      "state": "submitted",
+      "requested_at": "2026-11-16T09:20:00+08:00",
+      "confirmed_by": null,
+      "note": "袖口破损，待人工复核"
+    },
+    {
+      "id": "R-003",
+      "order_id": "O-011",
+      "line": 1,
+      "reason": "stain",
+      "amount": 329,
+      "state": "submitted",
+      "requested_at": "2026-11-28T15:40:00+08:00",
+      "confirmed_by": null,
+      "note": "前襟污渍，待人工复核"
+    },
+    {
+      "id": "R-004",
+      "order_id": "O-014",
+      "line": 1,
+      "reason": "other",
+      "amount": 259,
+      "state": "rejected",
+      "requested_at": "2026-12-02T11:05:00+08:00",
+      "confirmed_by": "administrator",
+      "note": "已下水洗涤且吊牌已拆，不符合退换条件"
+    }
+  ],
+  "inventory": [
+    {
+      "product_sku": "YD-001",
+      "size": "M",
+      "qty": 24,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-001",
+      "size": "L",
+      "qty": 18,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-001",
+      "size": "XL",
+      "qty": 6,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-002",
+      "size": "M",
+      "qty": 31,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-002",
+      "size": "L",
+      "qty": 12,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-002",
+      "size": "XL",
+      "qty": 3,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-003",
+      "size": "M",
+      "qty": 40,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-003",
+      "size": "L",
+      "qty": 36,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-003",
+      "size": "XL",
+      "qty": 22,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-004",
+      "size": "28",
+      "qty": 9,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-004",
+      "size": "30",
+      "qty": 14,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-004",
+      "size": "32",
+      "qty": 4,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-005",
+      "size": "M",
+      "qty": 11,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-005",
+      "size": "L",
+      "qty": 7,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-005",
+      "size": "XL",
+      "qty": 2,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-006",
+      "size": "M",
+      "qty": 5,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-006",
+      "size": "L",
+      "qty": 3,
+      "demo": 1
+    },
+    {
+      "product_sku": "YD-006",
+      "size": "XL",
+      "qty": 0,
+      "demo": 1
+    }
+  ]
+}

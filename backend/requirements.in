@@ -1,0 +1,18 @@
+# Base application and test dependencies. Optional probes: requirements-model.txt.
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic-settings==2.16.3
+httpx==0.29.0
+pytest==9.2.0
+
+SQLAlchemy==2.0.58
+
+openpyxl==3.1.5
+python-multipart==0.0.34
+defusedxml==0.7.1
+
+jieba==0.42.1
+Pillow==13.0.0
+numpy==2.5.4
+
+av==19.0.2
